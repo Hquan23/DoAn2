@@ -28,9 +28,17 @@ function saveCart(cart) {
     localStorage.setItem('cart', JSON.stringify(cart));
 }
 
+// Chuẩn hóa đường dẫn ảnh để hoạt động đúng khi file HTML nằm trong thư mục html/
+function normalizeImgPath(path) {
+    if (!path) return '../img/motorcycle.png';
+    if (path.startsWith('img/')) return '../' + path;
+    return path;
+}
+
 // Thêm sản phẩm vào giỏ hàng
 function addToCart(product) {
     product.quantity = 1;
+    product.image = normalizeImgPath(product.image);
     let cart = getCart();
 
     let found = cart.find(item => item.id === product.id);
@@ -90,7 +98,7 @@ function renderCart() {
 
         itemsContainer.innerHTML += `
             <div class="cart-part">
-                <div class="cart-img"><img src="${item.image || 'img/motorcycle.png'}" alt="${item.name}"></div>
+                <div class="cart-img"><img src="${normalizeImgPath(item.image)}" alt="${item.name}" onerror="this.src='../img/motorcycle.png'"></div>
                 <div class="cart-desc"><h3>${item.name}</h3></div>
                 <div class="cart-quantity">
                     <input type="number" value="${itemQuantity}" min="1" onchange="updateQuantity('${item.id}', this.value)">

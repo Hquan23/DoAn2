@@ -125,7 +125,11 @@ flex: 0 1 calc(20% - 20px);  /* 4 sp */
   font-weight: bold;
   margin-top: 10px;
   font-size: 14px;
-} 
+}
+.product-item a {
+  text-decoration: none;
+  color: inherit;
+}
 
 /* PHAN BOTTOM */
 

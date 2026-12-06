@@ -1,5 +1,12 @@
 // JAVASCRIPT CHO TRANG ĐƠN HÀNG CỦA TÔI (THEO DÕI ĐƠN HÀNG - UC-04)
 
+// Chuẩn hóa đường dẫn ảnh để hoạt động đúng khi file HTML nằm trong thư mục html/
+function normalizeImgPath(path) {
+    if (!path) return '../img/motorcycle.png';
+    if (path.startsWith('img/')) return '../' + path;
+    return path;
+}
+
 // Dữ liệu đơn hàng mẫu ban đầu nếu localStorage chưa có
 const defaultSampleOrders = [
     {
@@ -19,7 +26,7 @@ const defaultSampleOrders = [
                 name: "VinFast THEON S",
                 price: 50000000,
                 quantity: 1,
-                image: "img/vinf/theon-s-1.jpg"
+                image: "../img/vinf/theon-s-1.jpg"
             }
         ]
     },
@@ -40,7 +47,7 @@ const defaultSampleOrders = [
                 name: "HONDA WINNER X 150",
                 price: 46900000,
                 quantity: 1,
-                image: "img/honda/winner-x-1.jpg"
+                image: "../img/honda/winner-x-1.jpg"
             }
         ]
     }
@@ -200,10 +207,10 @@ function renderOrders() {
         let itemsHtml = '';
         if (order.cart && Array.isArray(order.cart)) {
             order.cart.forEach(item => {
-                const itemImg = item.image || 'img/motorcycle.png';
+                const itemImg = normalizeImgPath(item.image);
                 itemsHtml += `
                     <div class="order-item-row">
-                        <img src="${itemImg}" alt="${item.name}" class="order-item-img" onerror="this.src='img/motorcycle.png'">
+                        <img src="${itemImg}" alt="${item.name}" class="order-item-img" onerror="this.src='../img/motorcycle.png'">
                         <div class="order-item-detail">
                             <div class="order-item-name">${item.name}</div>
                             <div class="order-item-qty">Số lượng: x${item.quantity}</div>
@@ -305,7 +312,7 @@ function openOrderDetail(orderId) {
             const subtotal = (parseFloat(item.price) || 0) * (parseInt(item.quantity) || 1);
             itemsHtml += `
                 <div class="order-item-row">
-                    <img src="${item.image || 'img/motorcycle.png'}" class="order-item-img" onerror="this.src='img/motorcycle.png'">
+                    <img src="${normalizeImgPath(item.image)}" class="order-item-img" onerror="this.src='../img/motorcycle.png'">
                     <div class="order-item-detail">
                         <div class="order-item-name">${item.name}</div>
                         <div class="order-item-qty">Số lượng: x${item.quantity} | Đơn giá: ${formatCurrency(item.price)}</div>

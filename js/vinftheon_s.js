@@ -1,7 +1,7 @@
 const imageList = [
-    'img/vinf/theon-s-1.jpg',
-    'img/vinf/theon-s-2.jpg',
-    'img/vinf/theon-s-3.jpg'
+    '../img/vinf/theon-s-1.jpg',
+    '../img/vinf/theon-s-2.jpg',
+    '../img/vinf/theon-s-3.jpg'
   ];
   let current = 0;
 

@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chi Tiết Sản Phẩm - Hồng Quân Motor</title>
+    <link rel="stylesheet" href="../css/header_bottom.css">
+    <link rel="stylesheet" href="../css/theons.css">
+    <link href='https://cdn.boxicons.com/fonts/basic/boxicons.min.css' rel='stylesheet'>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body>
+    <header>
+        <nav>
+            <div class="logo">
+               <a href="../html/Home.html"><img src="../img/logo.png" alt="HQ Motor"></a>
+            </div>
+            <div class="menu">
+                <ul>
+                  <li><a href="../html/Home.html">TRANG CHỦ</a></li>
+                    <li class="drop-menu"><a href="#">SẢN PHẨM <span class="arrow">&#9662;</span></a>
+                    <ul class="drop-item">
+                    <li><a href="../html/sanphamvinf.html"><img src="../img/logo-vinfast-150x150.png" alt="">VINFAST</a></li>
+                    <li><a href="../html/sanphamhonda.html"><img src="../img/logo-honda-150x150.png" alt=""> HONDA</a></li>
+                    <li><a href="../html/sanphamyamaha.html"><img src="../img/logo-yamaha-150x150.png" alt=""> YAMAHA</a></li>
+                    <li><a href="../html/xemotor.html"><img src="../img/motorcycle.png" alt=""> MÔ TÔ</a></li>
+                    <li><a href="../html/xe50cc.html"><img src="../img/logo-50cc-150x150.png" alt=""> XE 50CC</a></li>
+                    <li><a href="../html/xenhapkhau.html"><img src="../img/helmet.png" alt="">XE NHẬP KHẨU</a></li>
+                    </ul>
+                    </li>
+                    <li><a href="../html/muatragop.html">TRẢ GÓP</a></li>
+                    <li class="drop-menu"><a href="../html/tintuc.html">TIN TỨC<span class="arrow">&#9662;</span></a>
+                    <ul class="drop-item">
+                      <li><a href="../html/tintuc.html">TIN TỨC CHUNG</a></li>
+                      <li><a href="../html/khuyenmai.html">KHUYẾN MÃI</a></li>
+                    </ul>
+                    </li>
+                    <li><a href="../html/chinhsach.html">CHÍNH SÁCH</a></li>
+                    <li><a href="../html/lienhe.html">LIÊN HỆ</a></li>
+                </ul>
+            </div>
+      <div class="search-tienich">
+        <div class="search-box">
+            <input type="text" placeholder="Tìm sản phẩm...">
+            <i class='bx bx-search'></i>
+        </div>
+            <a href="../html/giohang.html" class="icon-link" title="Giỏ hàng">
+              <i class='bx bx-cart'></i>
+            </a>
+             <a href="../html/donhang.html" class="icon-link" title="Đơn hàng của tôi"><i class='bx bx-package'></i></a>
+            <a href="../html/taikhoan.html" class="icon-link" title="Tài khoản của tôi"><i class='bx bx-user'></i></a>
+        </div>
+    </nav>
+  </header>
+<div class="main-content">
+  <div class="container">
+    <div class="sidebar" id="detail-thumbs"></div>
+    <div class="main-view">
+      <img id="main-img" class="product-image" src="../img/vinf/theon-s-1.jpg" alt="Sản phẩm">
+      <div class="btns" id="gallery-btns">
+          <div class="btn-left btn"><i class='bx bx-caret-left'></i></div>
+          <div class="btn-right btn"><i class='bx bx-caret-right'></i></div>
+      </div>
+    </div>
+    <div class="thongso">
+      <div class="title" id="detail-breadcrumb">
+        <a href="../html/Home.html">TRANG CHỦ</a> / <a href="../html/sanphamvinf.html">VINFAST</a>
+      </div>
+      <h2 id="detail-name">Đang tải...</h2>
+      <ul id="detail-highlights"></ul>
+
+      <div class="buttons">
+        <button class="btn-info tuvan" onclick="window.location.href='tel:0938012345'">
+            <i class="fa-sharp fa-solid fa-phone-volume" style="color: #ffffff;"></i>Tư vấn: <span>0938 012 345</span>
+        </button>
+        <button class="btn-info baohanh" onclick="window.location.href='tel:0983345123'">
+            <i class="fa-sharp fa-solid fa-phone-volume" style="color: #ffffff;"></i>Bảo hành: <span>0983 345 123</span>
+        </button>
+      </div>
+      <div class="buy">
+        <button class="btn-buy" id="btn-buy-now">
+          <span class="price" id="detail-price">0 VNĐ</span>
+          <span class="divider"></span>
+          <span class="action">MUA NGAY</span>
+        </button>
+        <p class="note" id="detail-note"></p>
+      </div>
+    </div>
+  </div>
+
+  <div class="feature-section">
+    <div class="features left" id="features-left"></div>
+    <div class="main-pic">
+      <img id="feature-main-pic" src="../img/chitietsp/img-banner-info.webp" alt="Thông tin nổi bật" />
+    </div>
+    <div class="features right" id="features-right"></div>
+  </div>
+
+  <div class="feature-gallery" id="detail-gallery"></div>
+
+  <section class="feature-specs">
+    <h2 class="specs-title" id="specs-title">THÔNG SỐ SẢN PHẨM</h2>
+    <div class="specs-table" id="specs-table"></div>
+  </section>
+
+  <section class="support">
+    <div class="hotline-background">
+        <div class="hotline-container">
+            <div class="hotline-box">
+                <img src="../img/customer-service-5.png" alt="Tư vấn bán hàng" class="hotline-icon">
+                <div class="hotline-info">
+                <div class="hotline-phone">0938 012 345</div>
+                <div class="hotline-text">Giải đáp các vấn đề bán hàng</div>
+                </div>
+            </div>
+            <div class="hotline-box">
+                <img src="../img/tools-1.png" alt="sửa chữa" class="hotline-icon">
+                <div class="hotline-info">
+                <div class="hotline-phone">0983 345 123</div>
+                <div class="hotline-text">Giải đáp sửa chữa và bảo hành</div>
+                </div>
+            </div>
+            <div class="hotline-box">
+                <img src="../img/customer-service-6.png" alt="hỗ trợ" class="hotline-icon">
+                <div class="hotline-info">
+                <div class="hotline-phone">0983 456 123</div>
+                <div class="hotline-text">Bán hàng và sau bán hàng</div>
+                </div>
+            </div>
+        </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+      <div class="footer-container">
+          <div class="footer-cont">
+              <h3>LIÊN HỆ VỚI CHÚNG TÔI</h3>
+              <h4 class="shop-name">CỬA HÀNG BÁN XE MÁY,MOTOR HỒNG QUÂN</h4>
+          <p>
+              <i class='bxs bx-location' style='color:#000000'></i>
+              <strong>Địa chỉ:</strong> TRUNG ĐẠO-TT.YÊN MỸ-HƯNG YÊN
+          </p>
+          <p>
+              <i class='bxs bxs-phone-ring' style='color:#000000'></i>
+              <strong>Điện thoại:</strong> <span class="hotline">0938 33 66 01</span>
+          </p>
+      </div>
+      <div class="footer-list">
+           <h3>SẢN PHẨM</h3>
+          <ul>
+              <li>VINFAST</li>
+              <li>HONDA</li>
+              <li>YAMAHA</li>
+              <li>MOTOR</li>
+              <li>XE 50CC</li>
+          </ul>
+      </div>
+         <div class="footer-fanpage">
+  <h3>MẠNG XÃ HỘI</h3>
+<div class="fanpage-icons">
+  <a><img src="../img/icon-facebook.png" alt="Facebook"></a>
+  <a><img src="../img/icon-tiktok.png" alt="TikTok"></a>
+  <a><img src="../img/icon-youtube.png" alt="YouTube"></a>
+  <a><img src="../img/icon-zalo.png" alt="Zalo"></a>
+</div>
+</div>
+</div>
+  <div class="footer-bottom">
+<p>Copyright 2025 &copy; <strong> Hồng Quân Motor</strong></p>
+</div>
+  </footer>
+</div>
+<script src="../js/giohang.js"></script>
+<script src="../js/chitietsp.js"></script>
+<script src="../js/header.js"></script>
+</body>
+</html>
