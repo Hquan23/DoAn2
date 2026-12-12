@@ -20,11 +20,11 @@
                     <li class="drop-menu"><a href="#">SẢN PHẨM <span class="arrow">&#9662;</span></a>
                     <ul class="drop-item">
                     <li><a href="../html/sanphamvinf.html"><img src="../img/logo-vinfast-150x150.png" alt="">VINFAST</a></li>
-                    <li><a href=""><img src="../img/logo-honda-150x150.png" alt=""> HONDA</a></li>
-                    <li><a href=""><img src="../img/logo-yamaha-150x150.png" alt=""> YAMAHA</a></li>
+                    <li><a href="../html/sanphamhonda.html"><img src="../img/logo-honda-150x150.png" alt=""> HONDA</a></li>
+                    <li><a href="../html/sanphamyamaha.html"><img src="../img/logo-yamaha-150x150.png" alt=""> YAMAHA</a></li>
                     <li><a href="../html/xemotor.html"><img src="../img/motorcycle.png" alt=""> MÔ TÔ</a></li>
-                    <li><a href=""><img src="../img/logo-50cc-150x150.png" alt=""> XE 50CC</a></li>
-                    <li><a href=""><img src="../img/helmet.png" alt="">XE NHẬP KHẨU</a></li>
+                    <li><a href="../html/xe50cc.html"><img src="../img/logo-50cc-150x150.png" alt=""> XE 50CC</a></li>
+                    <li><a href="../html/xenhapkhau.html"><img src="../img/helmet.png" alt="">XE NHẬP KHẨU</a></li>
                     </ul>
                     </li>
                     <li><a href="../html/muatragop.html">TRẢ GÓP</a></li>
@@ -42,7 +42,7 @@
         <div class="search-box"> <input type="text" placeholder="Viết gì đó.">
           <i class='bx bx-search'></i>   
           </div>   
-            <a href="../html/giohang.html" class="icon-link">
+            <a href="../html/giohang.html" class="icon-link" title="Giỏ hàng">
               <i class='bx bx-cart'></i>
             </a>
              <a href="../html/donhang.html" class="icon-link" title="Đơn hàng của tôi"><i class='bx bx-package'></i></a>
@@ -58,8 +58,22 @@
             <div class="backgr-title">
                 <a href="../html/Home.html" class="backgr-link">TRANG CHỦ</a> / <span class="backgr-current">TRẢ GÓP</span>
             </div>
+            <div class="tragop-quick-nav">
+                <a href="#calculator" class="quick-nav-btn"><i class='bx bx-calculator'></i> Tính trả góp</a>
+                <a href="#dangky-tragop" class="quick-nav-btn"><i class='bx bx-file'></i> Nộp hồ sơ vay</a>
+                <a href="#trang-thai-ho-so" class="quick-nav-btn quick-nav-outline"><i class='bx bx-search-alt'></i> Xem trạng thái hồ sơ</a>
+            </div>
         </section>
     </section>
+
+    <!-- THÔNG BÁO ĐƠN HÀNG ĐANG ĐĂNG KÝ TRẢ GÓP (nếu chuyển từ trang thanh toán sang) -->
+    <div id="order-context-banner" class="order-context-banner" style="display: none;">
+        <i class='bx bx-receipt'></i>
+        <div class="ctx-info">
+            <strong>Đang thực hiện đăng ký trả góp cho Đơn hàng <span id="ctx-order-id"></span></strong>
+            <p>Sản phẩm: <span id="ctx-order-items"></span> | Tổng giá trị: <strong id="ctx-order-total"></strong></p>
+        </div>
+    </div>
 
     <!-- NỘI DUNG CHÍNH -->
     <section class="main-text">
@@ -69,7 +83,7 @@
         <p><a href="#tinhlaisuat" class="tinhlaisuat">Cách tính lãi suất mua xe</a> trả góp thường dao động từ 0% - 2%/tháng tùy vào ngân hàng hoặc công ty tài chính mà đại lý, hãng xe liên kết.</p>
         <div class="img-tragop">
             <figure>
-                <img src="../img/mua-xe-tra-gop-1024x423-1.png">
+                <img src="../img/mua-xe-tra-gop-1024x423-1.png" alt="Mua xe trả góp">
                 <figcaption>
                     Mua trả góp xe máy giúp khách hàng giảm nhẹ gánh nặng tài chính và sở hữu cho mình phương tiện ưng ý (Nguồn: Sưu tầm)
                 </figcaption>
@@ -79,7 +93,7 @@
         <h2><strong>II. Có nên mua xe trả góp?</strong></h2>
         <p>Mua xe máy trả góp được xem là giải pháp tối ưu mang lại nhiều lợi ích cho khách hàng:</p>
         <p><strong>- Mua xe khi chưa đủ khả năng tài chính: </strong>Hình thức trả góp cho phép người mua chỉ phải trả trước một khoản tiền (khoảng 10 - 90% giá trị xe), khoản tiền còn lại sẽ được chia đều và thanh toán dần theo từng tháng. Đây là phương án phù hợp với đối tượng học sinh, sinh viên hoặc những người chưa đủ khả năng tài chính. </p>
-        <p><strong>- Giảm áp lực tài chính:</strong>Hình thức mua xe trả góp có thời hạn linh hoạt từ 3 tháng trở lên, một số ngân hàng còn hỗ trợ vay lên đến 36 tháng. Điều này giúp khách hàng được chia nhỏ khoản vay và trả dần trong một khoản thời gian dài, từ đó giảm áp lực tài chính.</p>
+        <p><strong>- Giảm áp lực tài chính:</strong> Hình thức mua xe trả góp có thời hạn linh hoạt từ 6 tháng trở lên, một số ngân hàng còn hỗ trợ vay lên đến 36 tháng. Điều này giúp khách hàng được chia nhỏ khoản vay và trả dần trong một khoản thời gian dài, từ đó giảm áp lực tài chính.</p>
         <p><strong>- Thủ tục ngày càng được đơn giản hóa:</strong> Khi khách hàng có đủ điều kiện và hồ sơ cần thiết thì sẽ được giải ngân nhanh chóng trong 15 phút.</p>
         <p><strong>- Vẫn được hưởng chương trình khuyến mãi/ưu đãi: </strong>Khi mua xe trả góp, khách hàng vẫn được hưởng các chương trình khuyến mãi/ưu đãi như mua xe trả thẳng. Ngoài ra, nhiều ngân hàng còn đưa ra chương trình mua xe trả góp lãi suất 0%, trả góp qua thẻ tín dụng,... hỗ trợ giảm áp lực tài chính và thủ tục mua xe.</p>
 
@@ -114,7 +128,7 @@
                 <div class="step-number">3</div>
                 <div class="step-content">
                     <strong>Bước 3</strong>
-                    <span>Làm việc với nhân viên đại diện để hoàn tất hồ sơ và thẩm định vay</span>
+                    <span>Hoàn tất hồ sơ vay và thẩm định hồ sơ</span>
                 </div>
             </div>
             <div class="step-arrow"><i class='bx bx-right-arrow-alt'></i></div>
@@ -137,7 +151,7 @@
 
         <div class="img-tragop">
             <figure>
-                <img src="../img/tg1.webp">
+                <img src="../img/tg1.webp" alt="Trả góp lãi suất 0%">
                 <figcaption>
                     Trả góp xe qua thẻ tín dụng với lãi suất 0%
                 </figcaption>
@@ -164,30 +178,40 @@
         <P><strong>Tiền lãi 12 tháng = 93.375 × 12 = 1.120.500 đồng. </strong></P>
     </section>
 
-    <!-- MÁY TÍNH TRẢ GÓP -->
+    <!-- MÁY TÍNH TRẢ GÓP (UC-08 BƯỚC 2-4) -->
     <section class="calculator-section" id="calculator">
         <div class="calculator-wrapper">
             <h2 class="calc-title"><i class='bx bx-calculator'></i> CÔNG CỤ TÍNH TRẢ GÓP</h2>
-            <p class="calc-subtitle">Nhập thông tin bên dưới để tính khoản thanh toán hàng tháng của bạn</p>
+            <p class="calc-subtitle">Chọn mẫu xe hoặc nhập giá trị xe và mức trả trước (tối thiểu 10%) để tính khoản thanh toán hàng tháng</p>
             <div class="calculator-body">
                 <div class="calc-form">
                     <div class="calc-field">
-                        <label>Giá trị xe (VNĐ)</label>
+                        <label>Chọn nhanh mẫu xe (tùy chọn)</label>
+                        <select id="chonXeTraGop" class="calc-select"></select>
+                    </div>
+                    <div class="calc-field">
+                        <label>Giá trị xe (VNĐ) <span class="required">*</span></label>
                         <input type="number" id="giaXe" placeholder="Nhập giá xe..." min="0">
                     </div>
                     <div class="calc-field">
-                        <label>Số tiền trả trước (VNĐ)</label>
+                        <label>Số tiền trả trước (VNĐ — tối thiểu 10%) <span class="required">*</span></label>
                         <input type="number" id="traHang" placeholder="Nhập số tiền trả trước..." min="0">
+                        <div class="downpayment-presets">
+                            <button type="button" class="dp-btn" onclick="setDownpaymentPercent(10)">10%</button>
+                            <button type="button" class="dp-btn" onclick="setDownpaymentPercent(20)">20%</button>
+                            <button type="button" class="dp-btn" onclick="setDownpaymentPercent(30)">30%</button>
+                            <button type="button" class="dp-btn" onclick="setDownpaymentPercent(50)">50%</button>
+                        </div>
                         <span class="calc-hint" id="phanTramTraTruoc"></span>
                     </div>
                     <div class="calc-field">
-                        <label>Thời hạn vay</label>
+                        <label>Kỳ hạn trả góp (theo quy định cửa hàng)</label>
                         <div class="period-buttons">
-                            <button class="period-btn" data-months="6">6 tháng</button>
-                            <button class="period-btn active" data-months="12">12 tháng</button>
-                            <button class="period-btn" data-months="18">18 tháng</button>
-                            <button class="period-btn" data-months="24">24 tháng</button>
-                            <button class="period-btn" data-months="36">36 tháng</button>
+                            <button type="button" class="period-btn" data-months="6">6 tháng</button>
+                            <button type="button" class="period-btn active" data-months="12">12 tháng</button>
+                            <button type="button" class="period-btn" data-months="18">18 tháng</button>
+                            <button type="button" class="period-btn" data-months="24">24 tháng</button>
+                            <button type="button" class="period-btn" data-months="36">36 tháng</button>
                         </div>
                     </div>
                     <div class="calc-field">
@@ -195,15 +219,15 @@
                         <div class="laisuat-wrapper">
                             <input type="number" id="laiSuat" value="1.5" step="0.1" min="0" max="5">
                             <div class="laisuat-presets">
-                                <button class="preset-btn" data-rate="0">0%</button>
-                                <button class="preset-btn" data-rate="0.8">0.8%</button>
-                                <button class="preset-btn active" data-rate="1.5">1.5%</button>
-                                <button class="preset-btn" data-rate="2">2%</button>
+                                <button type="button" class="preset-btn" data-rate="0">0%</button>
+                                <button type="button" class="preset-btn" data-rate="0.8">0.8%</button>
+                                <button type="button" class="preset-btn active" data-rate="1.5">1.5%</button>
+                                <button type="button" class="preset-btn" data-rate="2">2%</button>
                             </div>
                         </div>
                     </div>
-                    <button class="calc-btn" onclick="tinhTraGop()">
-                        <i class='bx bx-calculator'></i> TÍNH NGAY
+                    <button type="button" class="calc-btn" onclick="tinhTraGop(true)">
+                        <i class='bx bx-calculator'></i> TÍNH KHOẢN TRẢ GÓP
                     </button>
                 </div>
 
@@ -235,7 +259,7 @@
                             <div class="result-value" id="tongThanhToan">—</div>
                         </div>
                         <div class="result-card">
-                            <div class="result-label">Thời hạn</div>
+                            <div class="result-label">Kỳ hạn</div>
                             <div class="result-value" id="thoiHanHienThi">—</div>
                         </div>
                     </div>
@@ -263,60 +287,88 @@
         </div>
     </section>
 
-    <!-- ĐĂNG KÝ TƯ VẤN -->
-    <section class="register-section">
+    <!-- ĐĂNG KÝ HỒ SƠ TRẢ GÓP (UC-08 BƯỚC 5-8) -->
+    <section class="register-section" id="dangky-tragop">
         <div class="register-wrapper">
             <div class="register-info">
-                <h2><i class='bx bx-phone-call'></i> ĐĂNG KÝ TƯ VẤN TRẢ GÓP</h2>
-                <p>Để lại thông tin để nhân viên HQ Motor liên hệ tư vấn gói trả góp phù hợp nhất với bạn.</p>
+                <h2><i class='bx bx-file'></i> ĐĂNG KÝ HỒ SƠ TRẢ GÓP</h2>
+                <p>Điền đầy đủ hồ sơ vay bên dưới (bao gồm số CCCD, nghề nghiệp, thu nhập) để gửi yêu cầu trả góp. Hồ sơ sẽ được bảo mật và lưu với trạng thái <strong>Chờ duyệt</strong>.</p>
                 <div class="register-benefits">
                     <div class="benefit-item">
                         <i class='bx bx-check-circle'></i>
-                        <span>Lãi suất ưu đãi từ 0%/tháng</span>
+                        <span>Trả trước tối thiểu chỉ từ 10% giá trị xe</span>
                     </div>
                     <div class="benefit-item">
                         <i class='bx bx-check-circle'></i>
-                        <span>Thủ tục đơn giản, duyệt nhanh 15 phút</span>
+                        <span>Kỳ hạn quy định linh hoạt: 6, 12, 18, 24, 36 tháng</span>
                     </div>
                     <div class="benefit-item">
                         <i class='bx bx-check-circle'></i>
-                        <span>Trả góp linh hoạt từ 6 - 36 tháng</span>
+                        <span>Mỗi đơn hàng được gắn một hồ sơ trả góp riêng biệt</span>
                     </div>
                     <div class="benefit-item">
                         <i class='bx bx-check-circle'></i>
-                        <span>Hỗ trợ từ nhiều ngân hàng uy tín</span>
+                        <span>Bảo mật thông tin cá nhân & theo dõi trạng thái trực tiếp</span>
                     </div>
                 </div>
+                <a href="#trang-thai-ho-so" class="view-status-link" onclick="renderInstallmentStatuses()">
+                    <i class='bx bx-list-check'></i> Xem trạng thái hồ sơ của tôi
+                </a>
             </div>
             <div class="register-form">
-                <form id="dangKyForm" onsubmit="dangKyTuVan(event)">
+                <div id="loan-plan-summary" class="loan-plan-summary" style="display: none;">
+                    <div><span>Giá xe:</span> <strong id="sum-gia-xe">—</strong></div>
+                    <div><span>Trả trước:</span> <strong id="sum-tra-truoc">—</strong></div>
+                    <div><span>Khoản vay:</span> <strong id="sum-so-tien-vay">—</strong></div>
+                    <div><span>Kỳ hạn:</span> <strong id="sum-ky-han">—</strong></div>
+                    <div><span>Trả mỗi tháng:</span> <strong id="sum-tra-thang" style="color:#e62e2e;">—</strong></div>
+                </div>
+
+                <form id="dangKyForm" onsubmit="nopHoSoTraGop(event)" novalidate>
+                    <input type="hidden" id="hoSoMaDon" value="">
+                    <div class="form-row">
+                        <div class="form-group full-width">
+                            <label>Sản phẩm / Đơn hàng cần trả góp <span class="required">*</span></label>
+                            <input type="text" id="hoSoSanPham" placeholder="VD: VinFast THEON S hoặc Đơn hàng #HQ123456" required>
+                        </div>
+                    </div>
                     <div class="form-row">
                         <div class="form-group">
                             <label>Họ và tên <span class="required">*</span></label>
-                            <input type="text" id="hoTen" placeholder="Nhập họ và tên..." required>
+                            <input type="text" id="hoTen" placeholder="Nhập họ và tên theo CCCD..." required>
                         </div>
                         <div class="form-group">
                             <label>Số điện thoại <span class="required">*</span></label>
-                            <input type="tel" id="soDienThoai" placeholder="Nhập số điện thoại..." required>
+                            <input type="tel" id="soDienThoai" placeholder="VD: 0938336601" required>
                         </div>
                     </div>
                     <div class="form-row">
                         <div class="form-group">
-                            <label>Mẫu xe quan tâm</label>
-                            <select id="mauXe">
-                                <option value="">-- Chọn mẫu xe --</option>
-                                <option value="vinfast">VinFast</option>
-                                <option value="honda">Honda</option>
-                                <option value="yamaha">Yamaha</option>
-                                <option value="moto">Mô tô</option>
-                                <option value="50cc">Xe 50cc</option>
-                                <option value="nhapkhau">Xe nhập khẩu</option>
-                            </select>
+                            <label>Số CCCD / CMND <span class="required">*</span></label>
+                            <input type="text" id="soCCCD" placeholder="Nhập 12 chữ số CCCD..." maxlength="12" required>
                         </div>
                         <div class="form-group">
-                            <label>Ngân hàng / Công ty tài chính</label>
-                            <select id="nganHang">
-                                <option value="">-- Chọn đơn vị --</option>
+                            <label>Nghề nghiệp <span class="required">*</span></label>
+                            <select id="ngheNghiep" required>
+                                <option value="">-- Chọn nghề nghiệp --</option>
+                                <option value="Nhân viên văn phòng">Nhân viên văn phòng</option>
+                                <option value="Công nhân / Kỹ thuật viên">Công nhân / Kỹ thuật viên</option>
+                                <option value="Kinh doanh tự do">Kinh doanh tự do</option>
+                                <option value="Công chức / Viên chức">Công chức / Viên chức</option>
+                                <option value="Sinh viên">Sinh viên</option>
+                                <option value="Khác">Ngành nghề khác</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Thu nhập hàng tháng (VNĐ) <span class="required">*</span></label>
+                            <input type="number" id="thuNhap" placeholder="VD: 12000000" min="0" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Ngân hàng / Công ty tài chính <span class="required">*</span></label>
+                            <select id="nganHang" required>
+                                <option value="">-- Chọn đơn vị hỗ trợ vay --</option>
                                 <option value="acb">ACB</option>
                                 <option value="vpbank">VPBank</option>
                                 <option value="techcombank">Techcombank</option>
@@ -327,22 +379,46 @@
                         </div>
                     </div>
                     <div class="form-group full-width">
-                        <label>Nội dung cần tư vấn</label>
-                        <textarea id="noiDung" rows="3" placeholder="Nhập nội dung cần tư vấn (tùy chọn)..."></textarea>
+                        <label>Ghi chú thêm</label>
+                        <textarea id="noiDung" rows="2" placeholder="Nhập ghi chú thêm cho nhân viên thẩm định (tùy chọn)..."></textarea>
                     </div>
                     <button type="submit" class="submit-btn">
-                        <i class='bx bx-send'></i> GỬI ĐĂNG KÝ TƯ VẤN
+                        <i class='bx bx-send'></i> GỬI YÊU CẦU TRẢ GÓP
                     </button>
                 </form>
+
                 <!-- Thông báo thành công -->
                 <div class="success-msg" id="successMsg" style="display:none;">
                     <i class='bx bx-check-circle'></i>
                     <div>
-                        <strong>Đăng ký thành công!</strong>
-                        <p>Nhân viên HQ Motor sẽ liên hệ với bạn trong thời gian sớm nhất.</p>
+                        <strong>Đã gửi hồ sơ trả góp thành công! (Mã: <span id="success-app-id"></span>)</strong>
+                        <p>Hồ sơ của bạn đã được lưu với trạng thái <strong>Chờ duyệt</strong>. Bạn có thể theo dõi kết quả ngay bên dưới.</p>
                     </div>
                 </div>
             </div>
+        </div>
+    </section>
+
+    <!-- XEM TRẠNG THÁI HỒ SƠ TRẢ GÓP (UC-08 BƯỚC 9-10) -->
+    <section class="status-section" id="trang-thai-ho-so">
+        <div class="status-wrapper">
+            <div class="status-header">
+                <div>
+                    <h2><i class='bx bx-list-check'></i> TRẠNG THÁI HỒ SƠ TRẢ GÓP</h2>
+                    <p>Hồ sơ vay được bảo mật — chỉ khách hàng sở hữu tài khoản và nhân viên có quyền xem.</p>
+                </div>
+                <button type="button" class="refresh-status-btn" onclick="renderInstallmentStatuses()">
+                    <i class='bx bx-refresh'></i> Làm mới trạng thái
+                </button>
+            </div>
+
+            <div id="status-login-notice" class="status-login-notice" style="display: none;">
+                <i class='bx bx-lock-alt'></i>
+                <p>Vui lòng đăng nhập tài khoản để xem danh sách và trạng thái hồ sơ trả góp của bạn.</p>
+                <a href="../html/dangnhap.html" class="status-login-btn">Đăng nhập ngay</a>
+            </div>
+
+            <div id="installment-status-list" class="installment-status-list"></div>
         </div>
     </section>
 
@@ -415,130 +491,7 @@
 </div>
     </footer>
 
-    <script>
-        // ===== QUẢN LÝ THỜI HẠN VAY =====
-        let selectedMonths = 12;
-
-        document.querySelectorAll('.period-btn').forEach(btn => {
-            btn.addEventListener('click', function () {
-                document.querySelectorAll('.period-btn').forEach(b => b.classList.remove('active'));
-                this.classList.add('active');
-                selectedMonths = parseInt(this.dataset.months);
-            });
-        });
-
-        // ===== LÃI SUẤT PRESET =====
-        document.querySelectorAll('.preset-btn').forEach(btn => {
-            btn.addEventListener('click', function () {
-                document.querySelectorAll('.preset-btn').forEach(b => b.classList.remove('active'));
-                this.classList.add('active');
-                document.getElementById('laiSuat').value = this.dataset.rate;
-            });
-        });
-
-        // ===== HIỂN THỊ % TRẢ TRƯỚC =====
-        function capNhatPhanTram() {
-            const giaXe = parseFloat(document.getElementById('giaXe').value) || 0;
-            const traHang = parseFloat(document.getElementById('traHang').value) || 0;
-            const hint = document.getElementById('phanTramTraTruoc');
-            if (giaXe > 0 && traHang > 0) {
-                const pct = ((traHang / giaXe) * 100).toFixed(1);
-                hint.textContent = `Tương đương ${pct}% giá trị xe`;
-                hint.style.color = pct >= 10 ? '#27ae60' : '#e74c3c';
-            } else {
-                hint.textContent = '';
-            }
-        }
-        document.getElementById('giaXe').addEventListener('input', capNhatPhanTram);
-        document.getElementById('traHang').addEventListener('input', capNhatPhanTram);
-
-        // ===== ĐỊNH DẠNG SỐ =====
-        function formatVND(num) {
-            return Math.round(num).toLocaleString('vi-VN') + ' đ';
-        }
-
-        // ===== TÍNH TRẢ GÓP =====
-        function tinhTraGop() {
-            const giaXe = parseFloat(document.getElementById('giaXe').value);
-            const traHang = parseFloat(document.getElementById('traHang').value) || 0;
-            const laiSuat = parseFloat(document.getElementById('laiSuat').value) / 100;
-            const thoiHan = selectedMonths;
-
-            if (!giaXe || giaXe <= 0) {
-                alert('Vui lòng nhập giá trị xe!');
-                return;
-            }
-            if (traHang >= giaXe) {
-                alert('Số tiền trả trước phải nhỏ hơn giá trị xe!');
-                return;
-            }
-
-            const soTienVay = giaXe - traHang;
-            const tienGocThang = soTienVay / thoiHan;
-
-            // Tính theo phương pháp dư nợ giảm dần
-            let tongLai = 0;
-            let scheduleRows = '';
-            let duNo = soTienVay;
-
-            for (let i = 1; i <= thoiHan; i++) {
-                const laiThang = duNo * laiSuat;
-                const tongTraThang = tienGocThang + laiThang;
-                tongLai += laiThang;
-                duNo -= tienGocThang;
-                if (duNo < 0.01) duNo = 0;
-
-                scheduleRows += `
-                    <tr>
-                        <td>Tháng ${i}</td>
-                        <td>${formatVND(tienGocThang)}</td>
-                        <td>${formatVND(laiThang)}</td>
-                        <td><strong>${formatVND(tongTraThang)}</strong></td>
-                        <td>${formatVND(duNo)}</td>
-                    </tr>`;
-            }
-
-            // Tiền trả tháng đầu (tháng lãi cao nhất)
-            const laiThang1 = soTienVay * laiSuat;
-            const traThang1 = tienGocThang + laiThang1;
-
-            // Cập nhật hiển thị
-            document.getElementById('soTienVay').textContent = formatVND(soTienVay);
-            document.getElementById('traHangThang').textContent = formatVND(traThang1);
-            document.getElementById('laiHangThang').textContent = formatVND(laiThang1);
-            document.getElementById('tongLai').textContent = formatVND(tongLai);
-            document.getElementById('tongThanhToan').textContent = formatVND(soTienVay + tongLai);
-            document.getElementById('thoiHanHienThi').textContent = thoiHan + ' tháng';
-
-            // Hiển thị bảng lịch
-            document.getElementById('scheduleBody').innerHTML = scheduleRows;
-            document.getElementById('scheduleSection').style.display = 'block';
-
-            // Scroll đến kết quả
-            document.getElementById('calcResult').scrollIntoView({ behavior: 'smooth', block: 'start' });
-        }
-
-        // ===== ĐĂNG KÝ TƯ VẤN =====
-        function dangKyTuVan(e) {
-            e.preventDefault();
-            const form = document.getElementById('dangKyForm');
-            const success = document.getElementById('successMsg');
-            form.style.display = 'none';
-            success.style.display = 'flex';
-            setTimeout(() => {
-                form.style.display = 'block';
-                success.style.display = 'none';
-                form.reset();
-            }, 5000);
-        }
-
-        // ===== ENTER ĐỂ TÍNH =====
-        document.addEventListener('keydown', function(e) {
-            if (e.key === 'Enter' && (e.target.id === 'giaXe' || e.target.id === 'traHang' || e.target.id === 'laiSuat')) {
-                tinhTraGop();
-            }
-        });
-    </script>
+    <script src="../js/tragop.js"></script>
     <script src="../js/header.js"></script>
 </body>
 </html>

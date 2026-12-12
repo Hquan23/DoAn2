@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Giỏ Hàng</title>
+    <title>Giỏ Hàng - Hồng Quân Motor</title>
     <link rel="stylesheet" href="../css/header_bottom.css">
     <link rel="stylesheet" href="../css/giohang.css">
     <link href='https://cdn.boxicons.com/fonts/basic/boxicons.min.css' rel='stylesheet'>
@@ -20,11 +20,11 @@
                     <li class="drop-menu"><a href="#">SẢN PHẨM <span class="arrow">&#9662;</span></a>
                     <ul class="drop-item">
                     <li><a href="../html/sanphamvinf.html"><img src="../img/logo-vinfast-150x150.png" alt="">VINFAST</a></li>
-                    <li><a href="#"><img src="../img/logo-honda-150x150.png" alt=""> HONDA</a></li>
-                    <li><a href="#"><img src="../img/logo-yamaha-150x150.png" alt=""> YAMAHA</a></li>
+                    <li><a href="../html/sanphamhonda.html"><img src="../img/logo-honda-150x150.png" alt=""> HONDA</a></li>
+                    <li><a href="../html/sanphamyamaha.html"><img src="../img/logo-yamaha-150x150.png" alt=""> YAMAHA</a></li>
                     <li><a href="../html/xemotor.html"><img src="../img/motorcycle.png" alt=""> MÔ TÔ</a></li>
-                    <li><a href="#"><img src="../img/logo-50cc-150x150.png" alt=""> XE 50CC</a></li>
-                    <li><a href="#"><img src="../img/helmet.png" alt="">XE NHẬP KHẨU</a></li>
+                    <li><a href="../html/xe50cc.html"><img src="../img/logo-50cc-150x150.png" alt=""> XE 50CC</a></li>
+                    <li><a href="../html/xenhapkhau.html"><img src="../img/helmet.png" alt="">XE NHẬP KHẨU</a></li>
                     </ul>
                     </li>
                     <li><a href="../html/muatragop.html">TRẢ GÓP</a></li>
@@ -55,73 +55,94 @@
     </nav>
   </header>
 <section class="main-content">
-     <div class="container" style="display: flex; flex-wrap: wrap; gap: 30px; align-items: flex-start;">
+     <div class="container" id="cart-main-wrapper" style="display: flex; flex-wrap: wrap; gap: 30px; align-items: flex-start;">
     <div class="cart-container" style="flex: 1 1 65%;">
        <div class="cart-table" id="cart-table">
         <div class="cart-header">
-            <div class="cart-img">SẢN PHẦM</div>
-            <div class="cart-desc"></div>
+            <div class="cart-img">SẢN PHẨM</div>
+            <div class="cart-desc">TÊN XE</div>
             <div class="cart-quantity">SỐ LƯỢNG</div>
-            <div class="cart-price">GIÁ</div>
-            <div class="cart-total">TỔNG TIỀN</div>
-            <div class="cart-remove"></div>
+            <div class="cart-price">ĐƠN GIÁ</div>
+            <div class="cart-total">THÀNH TIỀN</div>
+            <div class="cart-remove">XÓA</div>
         </div>
        </div>
-        <div id="cart-items"> 
-            <div class="cart-part">
-            <div class="cart-img">
-                <img src="../img/vinf/theon-s-1.jpg" alt="">
-            </div>
-            <div class="cart-desc">
-                <h3>THEON S</h3>
-            </div>
-            <div class="cart-quantity">
-                <input type="number" id="quantity" min="0">
-            </div>
-            <div class="cart-price">
-                <h4>50.000.000₫</h4>
-            </div>
-            <div class="cart-total">
-                <h4>50.000.000₫</h4>
-            </div>
-            <div class="cart-remove">
-                <button>Remove</button>
-            </div>
-        </div>
-    </div>
+        <div id="cart-items"></div>
        
     <div class="gohome-update">
         <div class="bt-left">
-            <a href="../html/Home.html" class="continue-btn">← MUA TIẾP</a>
+            <a href="../html/Home.html#products" class="continue-btn">← MUA TIẾP</a>
+            <a href="../html/sanphamvinf.html" class="continue-btn continue-secondary">XEM SẢN PHẨM</a>
         </div>
         <div class="bt-right">
-            <button class="RemoveAll" style="margin-top: 30px;">Xóa Giỏ Hàng</button>
-            <button class="update-btn" onclick="renderCart()">Cộng Giỏ Hàng</button>
+            <button class="RemoveAll">Xóa Giỏ Hàng</button>
+            <button class="update-btn" onclick="renderCart()">Cập Nhật Giỏ Hàng</button>
         </div>
     </div>
     </div>
-    <div class="cart-summary"  style="flex: 1 1 30%; border-left: 1px solid #ddd; padding-left: 20px;">
+    <div class="cart-summary" style="flex: 1 1 30%; border-left: 1px solid #ddd; padding-left: 20px;">
         <h3 style="margin-bottom: 20px;">TỔNG GIỎ HÀNG</h3>
         <div class="product-total">
-            <p>Tạm tính: <span id="subtotal" style="color: red;">0₫</span></p>
-            <p>Tổng: <span id="total" style="color: red;">0₫</span></p>
+            <p>Tạm tính: <span id="subtotal" style="color: #333; font-weight: bold;">0₫</span></p>
+            <p id="discount-row" style="display: none; color: #27ae60;">
+                <span>Giảm giá (<span id="applied-coupon-badge"></span>):</span>
+                <span id="discount-amount" style="font-weight: bold;">-0₫</span>
+            </p>
+            <p style="border-top: 1px solid #eee; padding-top: 10px; font-weight: bold;">
+                Tổng thanh toán: <span id="total" style="color: red;">0₫</span>
+            </p>
         </div>
         <div class="product-checkout">
-            <a href="../html/thanhtoan.html" class="checkout">Thanh Toán</a>
+            <a href="../html/thanhtoan.html" class="checkout" id="checkout-btn">Thanh Toán</a>
         </div>
         <div class="product-coupon">
-            <label><strong>MÃ GIẢM GIÁ</strong></label>
-            <input type="text" placeholder="Coupon code">
-            <button class="apply-cp">Áp mã giảm giá</button>
+            <label for="coupon-input"><strong>MÃ GIẢM GIÁ</strong></label>
+            <div class="coupon-input-group">
+                <input type="text" id="coupon-input" placeholder="Nhập mã giảm giá (VD: HQMOTOR10)">
+                <button type="button" class="apply-cp" id="apply-coupon-btn" onclick="applyCoupon()">Áp mã giảm giá</button>
+                <button type="button" class="remove-cp" id="remove-coupon-btn" onclick="removeCoupon()" style="display: none;">Hủy mã</button>
+            </div>
+            <div id="coupon-message" class="coupon-message"></div>
+            <div class="coupon-suggestions">
+                <p class="coupon-title">Mã ưu đãi hiện có (nhấn để áp dụng):</p>
+                <div class="coupon-chip-list">
+                    <button type="button" class="coupon-chip" onclick="selectAndApplyCoupon('HQMOTOR10')">
+                        <strong>HQMOTOR10</strong><span>Giảm 10% (tối đa 5tr)</span>
+                    </button>
+                    <button type="button" class="coupon-chip" onclick="selectAndApplyCoupon('VINFAST500')">
+                        <strong>VINFAST500</strong><span>Giảm 500K (đơn từ 15tr)</span>
+                    </button>
+                    <button type="button" class="coupon-chip" onclick="selectAndApplyCoupon('TRAGOP0')">
+                        <strong>TRAGOP0</strong><span>Giảm 1TR (đơn từ 30tr)</span>
+                    </button>
+                    <button type="button" class="coupon-chip" onclick="selectAndApplyCoupon('FREESHIP')">
+                        <strong>FREESHIP</strong><span>Giảm 300K (đơn từ 10tr)</span>
+                    </button>
+                    <button type="button" class="coupon-chip" onclick="selectAndApplyCoupon('SV2026')">
+                        <strong>SV2026</strong><span>Giảm 5% (tối đa 3tr)</span>
+                    </button>
+                </div>
+            </div>
         </div>
         
     </div>
  </div>
- <div class="cart-empty">
+ <div class="cart-empty" id="cart-empty-state">
         <h2>Giỏ Hàng Trống</h2>
-        <a href="../html/Home.html">
-            <button class="HomeBtn">Về Trang Chủ</button>
-        </a>
+        <p style="color: #666; margin: 10px 0 20px;">Bạn chưa có sản phẩm nào trong giỏ hàng.</p>
+        <div class="empty-actions">
+            <a href="../html/Home.html"><button class="HomeBtn">Về Trang Chủ</button></a>
+            <a href="../html/sanphamvinf.html"><button class="HomeBtn HomeBtn-red">Xem Sản Phẩm</button></a>
+        </div>
+    </div>
+ <div class="cart-login-required" id="cart-login-required" style="display: none;">
+        <i class='bx bx-lock-alt'></i>
+        <h2>Vui lòng đăng nhập</h2>
+        <p>Theo quy định hệ thống, bạn cần đăng nhập tài khoản khách hàng để sử dụng giỏ hàng và đặt mua xe.</p>
+        <div class="empty-actions">
+            <a href="../html/dangnhap.html"><button class="HomeBtn HomeBtn-red">Đăng Nhập Ngay</button></a>
+            <a href="../html/dangky.html"><button class="HomeBtn">Đăng Ký Tài Khoản</button></a>
+        </div>
     </div>
 </section>
     <section class="support">
@@ -149,6 +170,7 @@
                 </div>
             </div>
         </div> 
+    </div>
     </section>
     <footer class="footer">
         <div class="footer-container">

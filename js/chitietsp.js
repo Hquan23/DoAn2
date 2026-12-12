@@ -451,12 +451,13 @@ function renderProductDetail() {
     if (buyBtn) {
         buyBtn.onclick = () => {
             if (typeof addToCart === 'function') {
-                addToCart({
+                const added = addToCart({
                     id: product.id,
                     name: product.name,
                     image: product.images[0],
                     price: product.price
                 });
+                if (!added) return;
             }
             window.location.href = '../html/giohang.html';
         };
