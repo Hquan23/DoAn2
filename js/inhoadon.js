@@ -48,7 +48,7 @@ window.onload = () => {
   // Xử lý hiển thị số tài khoản ngân hàng
   const invBankLabel = document.getElementById('inv-bank-label');
   const invBankSpan = document.getElementById('inv-bank');
-  if (invoice.payment === 'bank') {
+  if (invoice.payment === 'bank' || invoice.paymentCode === 'bank' || invoice.bank) {
     if (invBankSpan) invBankSpan.textContent = invoice.bank || '';
     if (invBankLabel) invBankLabel.style.display = 'block';
   } else {

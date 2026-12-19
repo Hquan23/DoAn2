@@ -3,8 +3,26 @@
 function getSavedAddressesForUser(user) {
     if (!user) return [];
     const suffix = (user.username || user.email || user.tailkhoan || 'guest').toLowerCase().replace(/[^a-z0-9]/g, '_');
-    const addresses = JSON.parse(localStorage.getItem(`userAddresses_${suffix}`));
-    return Array.isArray(addresses) ? addresses : [];
+    const storageKey = `userAddresses_${suffix}`;
+    let addresses = JSON.parse(localStorage.getItem(storageKey));
+    if (!Array.isArray(addresses) || addresses.length === 0) {
+        const defaultName = user.fullname || user.username || '';
+        const defaultPhone = user.phone || '';
+        const defaultDetail = user.address || '';
+        if (defaultName || defaultPhone || defaultDetail) {
+            addresses = [{
+                id: 'addr_default',
+                name: defaultName,
+                phone: defaultPhone,
+                detail: defaultDetail,
+                isDefault: true
+            }];
+            localStorage.setItem(storageKey, JSON.stringify(addresses));
+        } else {
+            addresses = [];
+        }
+    }
+    return addresses;
 }
 
 function populateSavedAddresses(user, form) {

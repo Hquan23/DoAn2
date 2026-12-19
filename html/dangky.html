@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Đăng Ký</title>
+    <title>Đăng Ký Tài Khoản</title>
     <link rel="stylesheet" href="../css/danngky.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
 </head>
@@ -12,18 +12,27 @@
         <form id="registerForm">
             <h2>Đăng Ký tài khoản</h2>
             <div class="input-group">
-                <input type="text" id="reg-fullname" placeholder="Họ và tên" required>
+                <input type="text" id="reg-fullname" placeholder="Họ và tên *" maxlength="80" required>
                 <span class="char-count">0/80</span>
             </div>
             <div class="input-group">
-                <input type="email" id="reg-email" placeholder="Email (đồng thời là tên đăng nhập)" required>
+                <input type="text" id="reg-username" placeholder="Tên tài khoản (VD: nguyenvana) *" required>
+            </div>
+            <div class="input-group">
+                <input type="email" id="reg-email" placeholder="Email *" required>
+            </div>
+            <div class="input-group">
+                <input type="tel" id="reg-phone" placeholder="Số điện thoại (VD: 0912345678) *" required>
+            </div>
+            <div class="input-group">
+                <input type="text" id="reg-address" placeholder="Địa chỉ giao hàng *" required>
             </div>
             <div class="input-group password-group">
-                <input type="password" placeholder="Mật khẩu" id="reg-password" required>
+                <input type="password" placeholder="Mật khẩu *" id="reg-password" required>
                 <span class="password-toggle"><i class="far fa-eye"></i></span>
             </div>
             <div class="input-group password-group">
-                <input type="password" placeholder="Nhập lại mật khẩu mới" id="reg-confirm-password" required>
+                <input type="password" placeholder="Nhập lại mật khẩu *" id="reg-confirm-password" required>
                 <span class="password-toggle"><i class="far fa-eye"></i></span>
             </div>
 
@@ -44,16 +53,18 @@
             </div>
             <div class="checkbox-group">
                 <label>
-                    <input type="checkbox"> Đăng ký nhận thông tin chương trình khuyến mãi, dịch vụ vụ từ VinFast.
+                    <input type="checkbox"> Đăng ký nhận thông tin chương trình khuyến mãi, dịch vụ từ Hồng Quân Motor.
                 </label>
             </div>
             <button type="submit" class="register-button">Đăng ký</button>
+            <p style="text-align:center; margin-top: 14px; font-size: 14px;">
+                Đã có tài khoản? <a href="../html/dangnhap.html" class="link">Đăng nhập ngay</a>
+            </p>
         </form>
     </div>
 
     <script>
-      
-        // JavaScript for password toggle (eye icon)
+        // Toggle ẩn/hiện mật khẩu
         document.querySelectorAll('.password-toggle').forEach(toggle => {
             toggle.addEventListener('click', function() {
                 const passwordInput = this.previousElementSibling;
@@ -70,15 +81,14 @@
             });
         });
 
-        // JavaScript for character count (Họ và tên)
-        const nameInput = document.querySelector('.input-group input[type="text"]');
+        // Đếm ký tự Họ và tên
+        const nameInput = document.getElementById('reg-fullname');
         const charCount = document.querySelector('.char-count');
         nameInput.addEventListener('input', function() {
-            const currentLength = this.value.length;
-            charCount.textContent = `${currentLength}/80`;
+            charCount.textContent = `${this.value.length}/80`;
         });
 
-        // JavaScript for password requirements validation
+        // Kiểm tra điều kiện mật khẩu trực quan
         const passwordInput = document.getElementById('reg-password');
         const reqLength = document.getElementById('req-length');
         const reqCase = document.getElementById('req-case');
@@ -86,86 +96,86 @@
 
         passwordInput.addEventListener('keyup', function() {
             const password = this.value;
-
-            // Validate length
-            if (password.length >= 8) {
-                reqLength.classList.add('valid');
-            } else {
-                reqLength.classList.remove('valid');
-            }
-
-            // Validate uppercase & lowercase
-            const hasUpperCase = /[A-Z]/.test(password);
-            const hasLowerCase = /[a-z]/.test(password);
-            if (hasUpperCase && hasLowerCase) {
-                reqCase.classList.add('valid');
-            } else {
-                reqCase.classList.remove('valid');
-            }
-
-            // Validate number
-            const hasNumber = /[0-9]/.test(password);
-            if (hasNumber) {
-                reqNumber.classList.add('valid');
-            } else {
-                reqNumber.classList.remove('valid');
-            }
+            reqLength.classList.toggle('valid', password.length >= 8);
+            reqCase.classList.toggle('valid', /[A-Z]/.test(password) && /[a-z]/.test(password));
+            reqNumber.classList.toggle('valid', /[0-9]/.test(password));
         });
+
         document.getElementById('registerForm').addEventListener('submit', function(event) {
             event.preventDefault();
 
             const fullname = document.getElementById('reg-fullname').value.trim();
+            const username = document.getElementById('reg-username').value.trim();
             const email = document.getElementById('reg-email').value.trim().toLowerCase();
+            const phone = document.getElementById('reg-phone').value.trim();
+            const address = document.getElementById('reg-address').value.trim();
             const password = document.getElementById('reg-password').value;
             const confirmPassword = document.getElementById('reg-confirm-password').value;
 
-            // Kiểm tra mật khẩu khớp nhau (Quy tắc UC-02)
+            // Luồng thay thế 3.1 -> 4.1 (UC-02): Kiểm tra hợp lệ định dạng & thông tin bắt buộc
+            if (fullname.length < 2 || username.length < 3 || address.length < 5) {
+                alert("Thông tin không hợp lệ, vui lòng nhập lại đầy đủ họ tên, tên tài khoản (>= 3 ký tự) và địa chỉ!");
+                return;
+            }
+            if (!/^0[0-9]{9,10}$/.test(phone)) {
+                alert("Thông tin không hợp lệ, số điện thoại phải bắt đầu bằng 0 và gồm 10-11 chữ số!");
+                return;
+            }
+            if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+                alert("Thông tin không hợp lệ, định dạng email không đúng!");
+                return;
+            }
+            if (password.length < 8 || !/[A-Za-z]/.test(password) || !/[0-9]/.test(password)) {
+                alert("Mật khẩu phải tối thiểu 8 ký tự, bao gồm cả chữ và số!");
+                return;
+            }
             if (password !== confirmPassword) {
                 alert("Mật khẩu nhập lại không trùng khớp! Vui lòng kiểm tra lại.");
                 return;
             }
 
-            // Kiểm tra độ dài mật khẩu >= 8
-            if (password.length < 8) {
-                alert("Mật khẩu phải có ít nhất 8 ký tự!");
-                return;
-            }
-
-            // Kiểm tra trùng lặp email/tài khoản (Quy tắc UC-02)
+            // Luồng thay thế 3.2 -> 4.2 (UC-02): Kiểm tra trùng email / tài khoản / số điện thoại
             let users = JSON.parse(localStorage.getItem('users')) || [];
-            const isExisted = users.some(u => u.email === email || (u.username && u.username === email));
-            if (isExisted || email === 'quandg@gmail.com') {
-                alert("Email này đã được sử dụng! Vui lòng sử dụng email khác hoặc Đăng nhập.");
+            const lowerUser = username.toLowerCase();
+            const isEmailUsed = users.some(u => (u.email || '').toLowerCase() === email) || email === 'quandg@gmail.com';
+            const isUsernameUsed = users.some(u => (u.username || '').toLowerCase() === lowerUser) || lowerUser === 'quandg';
+            const isPhoneUsed = users.some(u => (u.phone || '').trim() === phone) || phone === '0938336601';
+
+            if (isEmailUsed || isUsernameUsed || isPhoneUsed) {
+                alert("Email, số điện thoại hoặc tài khoản đã được sử dụng! Vui lòng kiểm tra lại hoặc Đăng nhập.");
                 return;
             }
 
             const newUser = {
-                username: email.split('@')[0],
+                username: username,
                 fullname: fullname,
                 email: email,
+                phone: phone,
+                address: address,
                 password: password,
                 matkhau: password,
-                phone: "",
-                address: "",
                 createdAt: new Date().toISOString()
             };
 
             users.push(newUser);
             localStorage.setItem('users', JSON.stringify(users));
-            localStorage.setItem('currentUser', JSON.stringify(newUser));
-            localStorage.setItem('user', JSON.stringify(newUser));
 
-            // Khởi tạo giỏ hàng trống cho tài khoản mới
-            var uId = (newUser.username || newUser.email).toLowerCase().replace(/[^a-z0-9]/g, '_');
+            // Khởi tạo giỏ hàng trống & sổ địa chỉ mặc định cho tài khoản mới
+            const uId = username.toLowerCase().replace(/[^a-z0-9]/g, '_');
             localStorage.setItem('cart_' + uId, JSON.stringify([]));
-            localStorage.setItem('cart', JSON.stringify([]));
-            localStorage.removeItem('cart_guest');
-            localStorage.removeItem('cartTotal');
+            localStorage.setItem('userAddresses_' + uId, JSON.stringify([
+                {
+                    id: 'addr_' + Date.now(),
+                    name: fullname,
+                    phone: phone,
+                    detail: address,
+                    isDefault: true
+                }
+            ]));
 
-            alert("Đăng ký tài khoản thành công! Hệ thống sẽ tự động chuyển hướng.");
-            setTimeout(function() {
-                window.location.href = "Home.html";
-            }, 1000);
+            // Luồng chính bước 6 (UC-02): Thông báo thành công và chuyển sang trang đăng nhập
+            alert("Đăng ký tài khoản thành công! Vui lòng đăng nhập để sử dụng hệ thống.");
+            window.location.href = "dangnhap.html";
         });
     </script>
 </body>

@@ -392,8 +392,10 @@ function nopHoSoTraGop(e) {
         return;
     }
 
-    const maDon = (document.getElementById('hoSoMaDon').value || '').trim();
-    const sanPham = (document.getElementById('hoSoSanPham').value || '').trim();
+    const hoSoMaDonEl = document.getElementById('hoSoMaDon');
+    const hoSoSanPhamEl = document.getElementById('hoSoSanPham');
+    const maDon = (hoSoMaDonEl ? hoSoMaDonEl.value : '').trim();
+    const sanPham = (hoSoSanPhamEl ? hoSoSanPhamEl.value : '').trim();
     const hoTen = (document.getElementById('hoTen').value || '').trim();
     const soDienThoai = (document.getElementById('soDienThoai').value || '').trim();
     const soCCCD = (document.getElementById('soCCCD').value || '').trim();
@@ -493,9 +495,11 @@ function nopHoSoTraGop(e) {
             form.style.display = 'block';
             form.reset();
             prefillLoggedUser();
-            if (hoSoSanPham && !maDon) hoSoSanPham.value = '';
+            if (hoSoSanPhamEl) hoSoSanPhamEl.value = '';
             linkedOrderId = '';
-            if (hoSoMaDon) hoSoMaDon.value = '';
+            if (hoSoMaDonEl) hoSoMaDonEl.value = '';
+            const ctxBanner = document.getElementById('order-context-banner');
+            if (ctxBanner) ctxBanner.style.display = 'none';
         }
         if (success) success.style.display = 'none';
     }, 6000);
@@ -554,6 +558,11 @@ function renderInstallmentStatuses() {
                </div>`
             : '';
 
+        const paidCount = Array.isArray(app.paidPeriods) ? app.paidPeriods.length : 0;
+        const paidNote = (app.status === 'Đã duyệt')
+            ? `<div class="app-info-item"><span>Tiến độ đóng các kỳ:</span><strong style="color:#198754;">${paidCount}/${app.termMonths} kỳ đã thanh toán</strong></div>`
+            : '';
+
         return `
             <div class="app-status-card">
                 <div class="app-card-top">
@@ -574,6 +583,7 @@ function renderInstallmentStatuses() {
                     <div class="app-info-item"><span>Đơn vị tài chính:</span><strong>${getBankName(app.bank)}</strong></div>
                     <div class="app-info-item"><span>Người vay:</span><strong>${app.fullName} - CCCD: ${maskCCCD(app.cccd)}</strong></div>
                     <div class="app-info-item"><span>Nghề nghiệp / Thu nhập:</span><strong>${app.occupation} (${formatVND(app.monthlyIncome)}/tháng)</strong></div>
+                    ${paidNote}
                 </div>
                 ${rejectBlock}
             </div>

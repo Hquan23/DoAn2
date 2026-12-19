@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quản Trị Hệ Thống - Hồng Quân Motor</title>
+    <link rel="stylesheet" href="../css/admin.css">
+    <link href='https://cdn.boxicons.com/fonts/basic/boxicons.min.css' rel='stylesheet'>
+</head>
+<body>
+    <div class="admin-layout">
+        <!-- SIDEBAR -->
+        <aside class="admin-sidebar">
+            <div class="sidebar-brand">
+                <img src="../img/logo.png" alt="HQ Motor">
+                <div>
+                    <strong>HQ MOTOR ADMIN</strong>
+                    <span id="admin-role-label">Quản trị viên</span>
+                </div>
+            </div>
+
+            <ul class="sidebar-nav" id="admin-nav">
+                <li class="nav-item active" data-section="dashboard"><i class='bx bx-grid-alt'></i><span>Tổng quan</span></li>
+                <li class="nav-item" data-section="orders"><i class='bx bx-package'></i><span>Quản lý đơn hàng</span></li>
+                <li class="nav-item" data-section="customers"><i class='bx bx-group'></i><span>Quản lý khách hàng</span></li>
+                <li class="nav-item" data-section="installments"><i class='bx bx-credit-card'></i><span>Quản lý trả góp</span></li>
+                <li class="nav-item" data-section="news"><i class='bx bx-news'></i><span>Quản lý tin tức</span></li>
+                <li class="nav-item admin-only" data-section="categories"><i class='bx bx-category'></i><span>Quản lý danh mục</span></li>
+                <li class="nav-item admin-only" data-section="products"><i class='bx bx-cycling'></i><span>Quản lý sản phẩm</span></li>
+                <li class="nav-item admin-only" data-section="suppliers"><i class='bx bx-buildings'></i><span>Quản lý nhà cung cấp</span></li>
+                <li class="nav-item admin-only" data-section="imports"><i class='bx bx-import'></i><span>Quản lý nhập hàng</span></li>
+                <li class="nav-item admin-only" data-section="reports"><i class='bx bx-bar-chart-alt-2'></i><span>Thống kê báo cáo</span></li>
+                <li class="nav-item admin-only" data-section="roles"><i class='bx bx-shield-quarter'></i><span>Phân quyền tài khoản</span></li>
+            </ul>
+
+            <div class="sidebar-footer">
+                <a href="../html/Home.html" class="sidebar-link"><i class='bx bx-store'></i> Xem trang bán hàng</a>
+                <button type="button" class="sidebar-logout" onclick="adminLogout()"><i class='bx bx-log-out'></i> Đăng xuất</button>
+            </div>
+        </aside>
+
+        <!-- MAIN CONTENT -->
+        <div class="admin-main">
+            <header class="admin-topbar">
+                <div class="topbar-title">
+                    <h1 id="page-heading">Tổng quan hệ thống</h1>
+                    <p id="page-subheading">Theo dõi hoạt động kinh doanh cửa hàng xe máy & motor Hồng Quân</p>
+                </div>
+                <div class="topbar-user">
+                    <div class="user-chip">
+                        <i class='bx bx-user-circle'></i>
+                        <div>
+                            <strong id="admin-fullname">Admin</strong>
+                            <small id="admin-role-badge">Quản trị viên</small>
+                        </div>
+                    </div>
+                </div>
+            </header>
+
+            <main class="admin-content">
+                <!-- 0. DASHBOARD -->
+                <section class="tab-section active" id="sec-dashboard">
+                    <div class="kpi-grid" id="dashboard-kpis"></div>
+                    <div class="dashboard-panels">
+                        <div class="panel-card">
+                            <div class="panel-head">
+                                <h3><i class='bx bx-package'></i> Đơn hàng mới nhất</h3>
+                                <button type="button" class="btn-sm" onclick="switchSection('orders')">Xem tất cả</button>
+                            </div>
+                            <div id="dash-recent-orders"></div>
+                        </div>
+                        <div class="panel-card">
+                            <div class="panel-head">
+                                <h3><i class='bx bx-credit-card'></i> Hồ sơ trả góp chờ duyệt</h3>
+                                <button type="button" class="btn-sm" onclick="switchSection('installments')">Xem tất cả</button>
+                            </div>
+                            <div id="dash-pending-installments"></div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 2. QUẢN LÝ ĐƠN HÀNG -->
+                <section class="tab-section" id="sec-orders">
+                    <div class="toolbar">
+                        <input type="text" id="order-search" placeholder="Tìm theo mã đơn, tên khách, SĐT..." oninput="renderOrdersTable()">
+                        <select id="order-status-filter" onchange="renderOrdersTable()">
+                            <option value="all">Tất cả trạng thái</option>
+                            <option value="Chờ xác nhận">Chờ xác nhận</option>
+                            <option value="Đang giao hàng">Đang giao hàng</option>
+                            <option value="Đã hoàn thành">Đã hoàn thành</option>
+                            <option value="Đã hủy">Đã hủy</option>
+                        </select>
+                    </div>
+                    <div class="table-card">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Mã đơn</th>
+                                    <th>Ngày đặt</th>
+                                    <th>Khách hàng</th>
+                                    <th>Thanh toán</th>
+                                    <th>Tổng tiền</th>
+                                    <th>Trạng thái</th>
+                                    <th>Thao tác</th>
+                                </tr>
+                            </thead>
+                            <tbody id="orders-tbody"></tbody>
+                        </table>
+                    </div>
+                </section>
+
+                <!-- 3. QUẢN LÝ KHÁCH HÀNG -->
+                <section class="tab-section" id="sec-customers">
+                    <div class="toolbar">
+                        <input type="text" id="customer-search" placeholder="Tìm khách hàng theo tên, tài khoản, email, SĐT..." oninput="renderCustomersTable()">
+                    </div>
+                    <div class="table-card">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Tài khoản</th>
+                                    <th>Họ tên</th>
+                                    <th>Email</th>
+                                    <th>Số điện thoại</th>
+                                    <th>Số đơn đã đặt</th>
+                                    <th>Trạng thái</th>
+                                    <th>Thao tác</th>
+                                </tr>
+                            </thead>
+                            <tbody id="customers-tbody"></tbody>
+                        </table>
+                    </div>
+                </section>
+
+                <!-- 4. QUẢN LÝ TRẢ GÓP -->
+                <section class="tab-section" id="sec-installments">
+                    <div class="toolbar">
+                        <input type="text" id="inst-search" placeholder="Tìm theo mã hồ sơ, đơn hàng, khách hàng, CCCD..." oninput="renderInstallmentsTable()">
+                        <select id="inst-status-filter" onchange="renderInstallmentsTable()">
+                            <option value="all">Tất cả trạng thái</option>
+                            <option value="Chờ duyệt">Chờ duyệt</option>
+                            <option value="Đã duyệt">Đã duyệt</option>
+                            <option value="Từ chối">Từ chối</option>
+                        </select>
+                    </div>
+                    <div class="table-card">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Mã hồ sơ</th>
+                                    <th>Khách hàng</th>
+                                    <th>Sản phẩm / Đơn</th>
+                                    <th>Khoản vay & Kỳ hạn</th>
+                                    <th>Đơn vị vay</th>
+                                    <th>Trạng thái</th>
+                                    <th>Thao tác</th>
+                                </tr>
+                            </thead>
+                            <tbody id="installments-tbody"></tbody>
+                        </table>
+                    </div>
+                </section>
+
+                <!-- 5. QUẢN LÝ TIN TỨC -->
+                <section class="tab-section" id="sec-news">
+                    <div class="toolbar">
+                        <input type="text" id="news-search" placeholder="Tìm tiêu đề tin tức / khuyến mãi..." oninput="renderNewsTable()">
+                        <select id="news-type-filter" onchange="renderNewsTable()">
+                            <option value="all">Tất cả loại</option>
+                            <option value="Tin tức">Tin tức</option>
+                            <option value="Khuyến mãi">Khuyến mãi</option>
+                        </select>
+                        <button type="button" class="btn-primary" onclick="openNewsModal()">+ Thêm tin tức / KM</button>
+                    </div>
+                    <div class="table-card">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>ID</th>
+                                    <th>Tiêu đề</th>
+                                    <th>Loại</th>
+                                    <th>Ngày đăng</th>
+                                    <th>Hiển thị</th>
+                                    <th>Thao tác</th>
+                                </tr>
+                            </thead>
+                            <tbody id="news-tbody"></tbody>
+                        </table>
+                    </div>
+                </section>
+
+                <!-- 6. QUẢN LÝ DANH MỤC (Admin) -->
+                <section class="tab-section" id="sec-categories">
+                    <div class="toolbar">
+                        <input type="text" id="cat-search" placeholder="Tìm danh mục hoặc hãng xe..." oninput="renderCategoriesTable()">
+                        <button type="button" class="btn-primary" onclick="openCategoryModal()">+ Thêm danh mục / hãng xe</button>
+                    </div>
+                    <div class="table-card">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Mã DM</th>
+                                    <th>Tên danh mục / Hãng xe</th>
+                                    <th>Số lượng mẫu xe</th>
+                                    <th>Trạng thái</th>
+                                    <th>Thao tác</th>
+                                </tr>
+                            </thead>
+                            <tbody id="categories-tbody"></tbody>
+                        </table>
+                    </div>
+                </section>
+
+                <!-- 7. QUẢN LÝ SẢN PHẨM (Admin) -->
+                <section class="tab-section" id="sec-products">
+                    <div class="toolbar">
+                        <input type="text" id="prod-search" placeholder="Tìm sản phẩm theo mã, tên, hãng xe..." oninput="renderProductsTable()">
+                        <select id="prod-cat-filter" onchange="renderProductsTable()">
+                            <option value="all">Tất cả hãng / danh mục</option>
+                        </select>
+                        <button type="button" class="btn-primary" onclick="openProductModal()">+ Thêm sản phẩm</button>
+                    </div>
+                    <div class="table-card">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Mã SP</th>
+                                    <th>Hình ảnh</th>
+                                    <th>Tên sản phẩm</th>
+                                    <th>Danh mục / Hãng</th>
+                                    <th>Giá bán</th>
+                                    <th>Tồn kho</th>
+                                    <th>Thao tác</th>
+                                </tr>
+                            </thead>
+                            <tbody id="products-tbody"></tbody>
+                        </table>
+                    </div>
+                </section>
+
+                <!-- 8. QUẢN LÝ NHÀ CUNG CẤP (Admin) -->
+                <section class="tab-section" id="sec-suppliers">
+                    <div class="toolbar">
+                        <input type="text" id="sup-search" placeholder="Tìm nhà cung cấp theo tên, SĐT, email..." oninput="renderSuppliersTable()">
+                        <button type="button" class="btn-primary" onclick="openSupplierModal()">+ Thêm nhà cung cấp</button>
+                    </div>
+                    <div class="table-card">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Mã NCC</th>
+                                    <th>Tên nhà cung cấp</th>
+                                    <th>Điện thoại</th>
+                                    <th>Email</th>
+                                    <th>Địa chỉ</th>
+                                    <th>Trạng thái</th>
+                                    <th>Thao tác</th>
+                                </tr>
+                            </thead>
+                            <tbody id="suppliers-tbody"></tbody>
+                        </table>
+                    </div>
+                </section>
+
+                <!-- 9. QUẢN LÝ NHẬP HÀNG (Admin) -->
+                <section class="tab-section" id="sec-imports">
+                    <div class="toolbar">
+                        <input type="text" id="imp-search" placeholder="Tìm phiếu nhập theo mã phiếu hoặc nhà cung cấp..." oninput="renderImportsTable()">
+                        <button type="button" class="btn-primary" onclick="openImportModal()">+ Lập phiếu nhập hàng</button>
+                    </div>
+                    <div class="table-card">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Mã phiếu</th>
+                                    <th>Ngày nhập</th>
+                                    <th>Nhà cung cấp</th>
+                                    <th>Sản phẩm nhập</th>
+                                    <th>Tổng tiền nhập</th>
+                                    <th>Trạng thái</th>
+                                    <th>Thao tác</th>
+                                </tr>
+                            </thead>
+                            <tbody id="imports-tbody"></tbody>
+                        </table>
+                    </div>
+                </section>
+
+                <!-- 10. THỐNG KÊ BÁO CÁO (Admin) -->
+                <section class="tab-section" id="sec-reports">
+                    <div class="toolbar">
+                        <div class="report-title-note">Báo cáo doanh thu, đơn hàng và sản phẩm bán chạy tại Hồng Quân Motor</div>
+                        <div class="toolbar-actions">
+                            <button type="button" class="btn-success" onclick="exportReportCSV()"><i class='bx bx-spreadsheet'></i> Xuất báo cáo Excel (CSV)</button>
+                            <button type="button" class="btn-primary" onclick="exportReportPDF()"><i class='bx bx-printer'></i> Xuất báo cáo PDF / In</button>
+                        </div>
+                    </div>
+                    <div class="kpi-grid" id="report-kpis"></div>
+                    <div class="dashboard-panels">
+                        <div class="panel-card">
+                            <div class="panel-head"><h3><i class='bx bx-trending-up'></i> Top sản phẩm bán chạy</h3></div>
+                            <div id="report-top-products"></div>
+                        </div>
+                        <div class="panel-card">
+                            <div class="panel-head"><h3><i class='bx bx-pie-chart-alt-2'></i> Thống kê trạng thái đơn hàng</h3></div>
+                            <div id="report-order-breakdown"></div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 11. PHÂN QUYỀN TÀI KHOẢN (Admin) -->
+                <section class="tab-section" id="sec-roles">
+                    <div class="toolbar">
+                        <input type="text" id="staff-search" placeholder="Tìm tài khoản nhân viên, quản trị viên..." oninput="renderStaffTable()">
+                        <button type="button" class="btn-primary" onclick="openStaffModal()">+ Tạo tài khoản nhân viên</button>
+                    </div>
+                    <div class="table-card">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Tên đăng nhập</th>
+                                    <th>Họ tên</th>
+                                    <th>Email</th>
+                                    <th>Vai trò</th>
+                                    <th>Trạng thái</th>
+                                    <th>Thao tác</th>
+                                </tr>
+                            </thead>
+                            <tbody id="staff-tbody"></tbody>
+                        </table>
+                    </div>
+                </section>
+            </main>
+        </div>
+    </div>
+
+    <!-- MODAL DÙNG CHUNG CHO CHI TIẾT & NHẬP LIỆU -->
+    <div class="modal-overlay" id="adminModal">
+        <div class="modal-box">
+            <div class="modal-head">
+                <h3 id="modal-title">Chi tiết</h3>
+                <button type="button" class="modal-close" onclick="closeAdminModal()">&times;</button>
+            </div>
+            <div class="modal-body" id="modal-body"></div>
+        </div>
+    </div>
+
+    <script src="../js/admin.js"></script>
+</body>
+</html>

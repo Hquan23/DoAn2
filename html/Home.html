@@ -45,7 +45,6 @@
             <i class='bx bx-search'></i>
     <div id="search-suggestions" class="search-suggestions"></div>
         </div>
-</div>   
             <a href="../html/giohang.html" class="icon-link" title="Giỏ hàng">
               <i class='bx bx-cart'></i>
             </a>
@@ -300,46 +299,77 @@
     </footer>
 <script>
 const products = [
-    { name: "FELIZ", img: "../img/vinf/FELIZ-2023.jpg", price: "29.900.000₫" },
-    { name: "FELIZ S", img: "../img/vinf/feliz-s-2-1.jpg", price: "32.900.000₫" },
-    { name: "KLARA", img: "../img/vinf/klara-s-1-1.jpg", price: "32.000.000₫" },
-    { name: "KLARA S", img: "../img/vinf/KLARA-S-2.jpg", price: "39.900.000₫" },
-    { name: "THEON S", img: "../img/vinf/theon-s-1.jpg", price: "63.900.000₫" },
-    { name: "AIR BLADE 125/160", img: "../img/honda/airblade-160.jpg", price: "42.000.000₫" },
-    { name: "SH350I", img: "../img/honda/sh-350i.jpg", price: "145.000.000₫" },
-    { name: "HONDA VARIO 160", img: "../img/honda/vario-160.jpg", price: "55.000.000₫" },
-    { name: "VISION", img: "../img/honda/vision-1.jpg", price: "32.000.000₫" },
-    { name: "HONDA WINNER X", img: "../img/honda/winner-x-1.jpg", price: "46.000.000₫" },
-    { name: "KAWASAKI Z900", img: "../img/moto/z900.jpg", price: "320.000.000₫" }
-
-    // ... thêm sản phẩm 
+    { name: "FELIZ", img: "../img/vinf/FELIZ-2023.jpg", price: "17.000.000₫", url: "../html/sanphamvinf.html" },
+    { name: "FELIZ S", img: "../img/vinf/feliz-s-2-1.jpg", price: "24.000.000₫", url: "../html/sanphamvinf.html" },
+    { name: "KLARA", img: "../img/vinf/klara-s-1-1.jpg", price: "25.000.000₫", url: "../html/sanphamvinf.html" },
+    { name: "KLARA S", img: "../img/vinf/KLARA-S-2.jpg", price: "35.000.000₫", url: "../html/sanphamvinf.html" },
+    { name: "THEON S", img: "../img/vinf/theon-s-1.jpg", price: "50.000.000₫", url: "../html/chitietsp.html?id=vinf01" },
+    { name: "AIR BLADE 125/160", img: "../img/honda/airblade-160.jpg", price: "52.900.000₫", url: "../html/chitietsp.html?id=honda01" },
+    { name: "SH350I", img: "../img/honda/sh-350i.jpg", price: "148.000.000₫", url: "../html/sanphamhonda.html" },
+    { name: "HONDA VARIO 160", img: "../img/honda/vario-160.jpg", price: "47.900.000₫", url: "../html/sanphamhonda.html" },
+    { name: "VISION", img: "../img/honda/vision-1.jpg", price: "29.900.000₫", url: "../html/sanphamhonda.html" },
+    { name: "HONDA WINNER X", img: "../img/honda/winner-x-1.jpg", price: "46.900.000₫", url: "../html/sanphamhonda.html" },
+    { name: "YAMAHA EXCITER 155 VVA ABS", img: "../img/yamaha/Exciter-155-VVA-Cyan-ABS_004-300x252.png", price: "54.900.000₫", url: "../html/chitietsp.html?id=yam01" },
+    { name: "KAWASAKI Z900", img: "../img/moto/z900.jpg", price: "320.000.000₫", url: "../html/chitietsp.html?id=mt02" },
+    { name: "CANDY HERMOSA 50CC", img: "../img/50cc/CANDY-HERMOSA-QUANG-PHUONG.png", price: "24.500.000₫", url: "../html/chitietsp.html?id=50cc01" },
+    { name: "KAWASAKI Z650 ABS", img: "../img/moto/kw1.jpg", price: "220.000.000₫", url: "../html/chitietsp.html?id=nk01" }
 ];
 
 const searchBox = document.getElementById('search-input');
 const searchSuggestions = document.getElementById('search-suggestions');
+const searchIcon = document.querySelector('.search-box i.bx-search');
 
-searchBox.addEventListener('input', function() {
-    const query = this.value.trim().toLowerCase();
-    if (query) {
-        const results = products.filter(item => item.name.toLowerCase().includes(query));
+function renderHomeSearchSuggestions() {
+    const raw = searchBox.value.trim();
+    const cleaned = raw.replace(/[<>$%^&*{}\[\]\\]/g, '').toLowerCase();
+    if (cleaned) {
+        const results = products.filter(item => item.name.toLowerCase().includes(cleaned));
         if (results.length === 0) {
-            searchSuggestions.innerHTML = '<div style="padding:10px;color:#888;">Không tìm thấy sản phẩm</div>';
+            searchSuggestions.innerHTML = '<div style="padding:10px;color:#888;">Không tìm thấy sản phẩm phù hợp</div>';
         } else {
             searchSuggestions.innerHTML = results.map(item => `
-                <div class="suggestion-item">
+                <a href="${item.url}" class="suggestion-item" style="text-decoration:none;color:inherit;">
                     <img src="${item.img}" alt="${item.name}" class="suggestion-img">
                     <div class="suggestion-info">
                         <div class="suggestion-name">${item.name}</div>
                         <div class="suggestion-price">${item.price}</div>
                     </div>
-                </div>
+                </a>
             `).join('');
         }
         searchSuggestions.style.display = 'block';
     } else {
         searchSuggestions.style.display = 'none';
     }
+}
+
+searchBox.addEventListener('input', renderHomeSearchSuggestions);
+
+searchBox.addEventListener('keydown', function(e) {
+    if (e.key === 'Enter') {
+        e.preventDefault();
+        const cleaned = this.value.trim().replace(/[<>$%^&*{}\[\]\\]/g, '').toLowerCase();
+        const firstMatch = products.find(item => item.name.toLowerCase().includes(cleaned));
+        if (firstMatch) {
+            window.location.href = firstMatch.url;
+        } else {
+            renderHomeSearchSuggestions();
+        }
+    }
 });
+
+if (searchIcon) {
+    searchIcon.addEventListener('click', function() {
+        const cleaned = searchBox.value.trim().replace(/[<>$%^&*{}\[\]\\]/g, '').toLowerCase();
+        if (!cleaned) return;
+        const firstMatch = products.find(item => item.name.toLowerCase().includes(cleaned));
+        if (firstMatch) {
+            window.location.href = firstMatch.url;
+        } else {
+            renderHomeSearchSuggestions();
+        }
+    });
+}
 
 // Ẩn gợi ý khi click ra ngoài
 document.addEventListener('click', function(event) {

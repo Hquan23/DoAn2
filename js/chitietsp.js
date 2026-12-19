@@ -444,23 +444,41 @@ function renderProductDetail() {
     if (priceEl) priceEl.textContent = product.priceText;
 
     const noteEl = document.getElementById('detail-note');
-    if (noteEl) noteEl.textContent = product.note;
+    const stock = typeof getProductStock === 'function' ? getProductStock(product.id) : 10;
+    if (noteEl) {
+        if (stock <= 0) {
+            noteEl.innerHTML = `<span style="color:#dc3545;font-weight:bold;">Tình trạng: Hết hàng</span> — ${product.note}`;
+        } else {
+            noteEl.innerHTML = `<span style="color:#27ae60;font-weight:bold;">Còn hàng (${stock} xe)</span> — ${product.note}`;
+        }
+    }
 
     // Nút MUA NGAY
     const buyBtn = document.getElementById('btn-buy-now');
     if (buyBtn) {
-        buyBtn.onclick = () => {
-            if (typeof addToCart === 'function') {
-                const added = addToCart({
-                    id: product.id,
-                    name: product.name,
-                    image: product.images[0],
-                    price: product.price
-                });
-                if (!added) return;
-            }
-            window.location.href = '../html/giohang.html';
-        };
+        if (stock <= 0) {
+            buyBtn.disabled = true;
+            buyBtn.style.opacity = '0.55';
+            buyBtn.style.cursor = 'not-allowed';
+            const actionEl = buyBtn.querySelector('.action');
+            if (actionEl) actionEl.textContent = 'HẾT HÀNG';
+        } else {
+            buyBtn.disabled = false;
+            buyBtn.style.opacity = '1';
+            buyBtn.style.cursor = 'pointer';
+            buyBtn.onclick = () => {
+                if (typeof addToCart === 'function') {
+                    const added = addToCart({
+                        id: product.id,
+                        name: product.name,
+                        image: product.images[0],
+                        price: product.price
+                    });
+                    if (!added) return;
+                }
+                window.location.href = '../html/giohang.html';
+            };
+        }
     }
 
     // Gallery ảnh

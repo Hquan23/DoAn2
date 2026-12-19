@@ -65,7 +65,21 @@
             $('#already-logged-box').show();
         }
 
+        function appendAuthLog(action, account) {
+            try {
+                const logs = JSON.parse(localStorage.getItem('authLogs')) || [];
+                logs.unshift({
+                    action: action,
+                    account: account || 'unknown',
+                    timestamp: new Date().toISOString()
+                });
+                localStorage.setItem('authLogs', JSON.stringify(logs.slice(0, 100)));
+            } catch (e) {}
+        }
+
         function logoutFromLogin() {
+            var oldUser = JSON.parse(localStorage.getItem('currentUser')) || JSON.parse(localStorage.getItem('user'));
+            appendAuthLog('LOGOUT', oldUser ? (oldUser.username || oldUser.email) : '');
             localStorage.removeItem('currentUser');
             localStorage.removeItem('user');
             localStorage.removeItem('cart');
@@ -102,7 +116,70 @@
             var _taikhoan = $('#taikhoan').val().trim();
             var _matkhau = $('#matkhau').val();
 
-            // Lấy danh sách users từ localStorage
+            // Lấy danh sách tài khoản quản trị & nhân viên mặc định / đã lưu
+            var staffAccounts = JSON.parse(localStorage.getItem('staffAccounts'));
+            if (!Array.isArray(staffAccounts) || staffAccounts.length === 0) {
+                staffAccounts = [
+                    {
+                        id: 'staff_admin',
+                        username: 'admin',
+                        fullname: 'Đặng Hồng Quân (Quản trị viên)',
+                        email: 'admin@hqmotor.vn',
+                        role: 'Quản trị viên',
+                        password: 'admin123',
+                        locked: false,
+                        createdAt: '2026-10-01'
+                    },
+                    {
+                        id: 'staff_nv1',
+                        username: 'nhanvien',
+                        fullname: 'Nguyễn Minh Tuấn (Nhân viên)',
+                        email: 'nhanvien@hqmotor.vn',
+                        role: 'Nhân viên',
+                        password: 'nv123456',
+                        locked: false,
+                        createdAt: '2026-10-10'
+                    }
+                ];
+                localStorage.setItem('staffAccounts', JSON.stringify(staffAccounts));
+            } else if (staffAccounts.length === 1 && staffAccounts[0].id === 'staff_admin') {
+                staffAccounts.push({
+                    id: 'staff_nv1',
+                    username: 'nhanvien',
+                    fullname: 'Nguyễn Minh Tuấn (Nhân viên)',
+                    email: 'nhanvien@hqmotor.vn',
+                    role: 'Nhân viên',
+                    password: 'nv123456',
+                    locked: false,
+                    createdAt: '2026-10-10'
+                });
+                localStorage.setItem('staffAccounts', JSON.stringify(staffAccounts));
+            }
+
+            // Kiểm tra tài khoản quản trị / nhân viên -> chuyển thẳng tới trang quản trị (phân quyền theo vai trò)
+            var matchedAdmin = staffAccounts.find(function(s) {
+                var matchUser = (s.username && s.username.toLowerCase() === _taikhoan.toLowerCase()) ||
+                                (s.email && s.email.toLowerCase() === _taikhoan.toLowerCase());
+                return matchUser && s.password === _matkhau;
+            });
+
+            if (matchedAdmin) {
+                if (matchedAdmin.locked) {
+                    appendAuthLog('ADMIN_BLOCKED_LOCKED', _taikhoan);
+                    $('#err').css('color', 'red').html('Tài khoản đang bị khóa, vui lòng liên hệ Quản trị viên.');
+                    return;
+                }
+                localStorage.removeItem('failed_attempts');
+                localStorage.setItem('currentAdmin', JSON.stringify(matchedAdmin));
+                appendAuthLog('ADMIN_LOGIN_SUCCESS', matchedAdmin.username + ' (' + matchedAdmin.role + ')');
+                $('#err').css('color', '#28a745').html('Đăng nhập thành công (' + matchedAdmin.role + ')! Đang chuyển đến trang quản trị...');
+                setTimeout(function() {
+                    window.location.href = "admin.html";
+                }, 700);
+                return;
+            }
+
+            // Lấy danh sách users khách hàng từ localStorage
             var users = JSON.parse(localStorage.getItem('users')) || [];
             var currentUser = JSON.parse(localStorage.getItem('currentUser'));
 
@@ -118,24 +195,37 @@
 
             // Kiểm tra với tài khoản mặc định quandg / 123 hoặc currentUser
             if (!matchedUser) {
-                var defaultPass = (currentUser && (currentUser.password || currentUser.matkhau)) ? (currentUser.password || currentUser.matkhau) : '123';
+                var defaultUserInList = users.find(function(u) {
+                    return (u.username && u.username.toLowerCase() === 'quandg') || (u.email && u.email.toLowerCase() === 'quandg@gmail.com');
+                });
+                var defaultPass = (defaultUserInList && (defaultUserInList.password || defaultUserInList.matkhau))
+                    || (currentUser && (currentUser.password || currentUser.matkhau))
+                    || '123';
                 if ((_taikhoan.toLowerCase() === 'quandg' || _taikhoan.toLowerCase() === 'quandg@gmail.com') && _matkhau === defaultPass) {
-                    matchedUser = currentUser || {
+                    matchedUser = defaultUserInList || currentUser || {
                         username: 'quandg',
                         fullname: 'Đặng Hồng Quân',
                         email: 'quandg@gmail.com',
                         phone: '0938336601',
                         address: 'Trung Đạo, TT. Yên Mỹ, Hưng Yên',
-                        password: defaultPass
+                        password: defaultPass,
+                        locked: false
                     };
                 }
             }
 
+            if (matchedUser && matchedUser.locked) {
+                appendAuthLog('LOGIN_BLOCKED_LOCKED', _taikhoan);
+                $('#err').css('color', 'red').html('Tài khoản đang bị khóa, vui lòng liên hệ cửa hàng.');
+                return;
+            }
+
             if (matchedUser) {
-                // Đăng nhập thành công -> xóa số lần sai
+                // Đăng nhập thành công -> xóa số lần sai & ghi log (UC-01)
                 localStorage.removeItem('failed_attempts');
                 localStorage.setItem('currentUser', JSON.stringify(matchedUser));
                 localStorage.setItem('user', JSON.stringify(matchedUser));
+                appendAuthLog('LOGIN_SUCCESS', matchedUser.username || matchedUser.email);
 
                 // Đồng bộ giỏ hàng riêng của tài khoản này
                 var uId = (matchedUser.username || matchedUser.email || matchedUser.tailkhoan).toLowerCase().replace(/[^a-z0-9]/g, '_');
@@ -147,6 +237,7 @@
                     window.location.href = "Home.html";
                 }, 1000);
             } else {
+                appendAuthLog('LOGIN_FAILED', _taikhoan);
                 // Tăng số lần thử sai
                 var attempts = parseInt(localStorage.getItem('failed_attempts') || '0') + 1;
                 localStorage.setItem('failed_attempts', attempts);
@@ -162,7 +253,5 @@
             }
         });
     </script>
-</body>
-</html>
 </body>
 </html>

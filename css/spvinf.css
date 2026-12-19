@@ -388,3 +388,136 @@ footer p{
   font-weight: bold;
   color: #a1a1a1;
 }
+
+/* ========== BỘ LỌC, TÌM KIẾM & PHÂN TRANG DANH MỤC (UC-03) ========== */
+.catalog-toolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  background: #f8f9fa;
+  border: 1px solid #e9ecef;
+  border-radius: 8px;
+  padding: 12px 16px;
+  margin-bottom: 22px;
+}
+
+.toolbar-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+  flex: 1;
+}
+
+.toolbar-search {
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-width: 220px;
+  flex: 1;
+  max-width: 300px;
+}
+
+.toolbar-search i {
+  position: absolute;
+  left: 10px;
+  color: #888;
+  font-size: 18px;
+}
+
+.toolbar-search input {
+  width: 100%;
+  padding: 8px 12px 8px 34px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  font-size: 14px;
+  outline: none;
+}
+
+.toolbar-search input:focus,
+.catalog-toolbar select:focus {
+  border-color: #ec6a00;
+}
+
+.catalog-toolbar select {
+  padding: 8px 12px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  font-size: 14px;
+  background: #fff;
+  cursor: pointer;
+}
+
+.toolbar-meta {
+  font-size: 13px;
+  color: #666;
+  font-weight: 600;
+}
+
+.catalog-empty-msg {
+  text-align: center;
+  padding: 45px 20px;
+  background: #fafafa;
+  border: 1px dashed #ddd;
+  border-radius: 10px;
+  margin-top: 15px;
+  color: #666;
+}
+
+.catalog-empty-msg i {
+  font-size: 42px;
+  color: #ec6a00;
+  margin-bottom: 8px;
+}
+
+.catalog-pagination {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  margin-top: 28px;
+  flex-wrap: wrap;
+}
+
+.page-btn {
+  padding: 8px 14px;
+  border: 1px solid #ddd;
+  background: #fff;
+  color: #333;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 600;
+  transition: all 0.2s;
+}
+
+.page-btn:hover:not(:disabled) {
+  border-color: #ec6a00;
+  color: #ec6a00;
+}
+
+.page-btn.active {
+  background: #ec6a00;
+  border-color: #ec6a00;
+  color: #fff;
+}
+
+.page-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.out-of-stock-badge {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  background: #dc3545;
+  color: #fff;
+  font-size: 12px;
+  font-weight: bold;
+  padding: 4px 10px;
+  border-radius: 12px;
+  z-index: 3;
+}

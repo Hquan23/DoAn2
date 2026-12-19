@@ -10,6 +10,16 @@ function headerLogout(event) {
         event.stopPropagation();
     }
     if (confirm('Bạn có chắc chắn muốn đăng xuất tài khoản?')) {
+        const user = getLoggedInUser();
+        try {
+            const logs = JSON.parse(localStorage.getItem('authLogs')) || [];
+            logs.unshift({
+                action: 'LOGOUT',
+                account: user ? (user.username || user.email) : 'unknown',
+                timestamp: new Date().toISOString()
+            });
+            localStorage.setItem('authLogs', JSON.stringify(logs.slice(0, 100)));
+        } catch (e) {}
         localStorage.removeItem('currentUser');
         localStorage.removeItem('user');
         localStorage.removeItem('cart');

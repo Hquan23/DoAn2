@@ -229,6 +229,16 @@ function showAlert(elementId, message, type = 'success') {
 // Đăng xuất
 function handleLogout() {
     if (confirm('Bạn có chắc chắn muốn đăng xuất tài khoản?')) {
+        const user = getCurrentUser();
+        try {
+            const logs = JSON.parse(localStorage.getItem('authLogs')) || [];
+            logs.unshift({
+                action: 'LOGOUT',
+                account: user ? (user.username || user.email) : 'unknown',
+                timestamp: new Date().toISOString()
+            });
+            localStorage.setItem('authLogs', JSON.stringify(logs.slice(0, 100)));
+        } catch (e) {}
         localStorage.removeItem('currentUser');
         localStorage.removeItem('user');
         localStorage.removeItem('cart');
@@ -282,8 +292,28 @@ document.addEventListener('DOMContentLoaded', () => {
                 showAlert('profile-alert', 'Vui lòng nhập đầy đủ các trường bắt buộc (*)', 'danger');
                 return;
             }
+            if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+                showAlert('profile-alert', 'Thông tin không hợp lệ, vui lòng nhập đúng định dạng Email.', 'danger');
+                return;
+            }
+            if (!/^0[0-9]{9,10}$/.test(phone)) {
+                showAlert('profile-alert', 'Thông tin không hợp lệ, số điện thoại phải bắt đầu bằng 0 và gồm 10-11 chữ số.', 'danger');
+                return;
+            }
 
             const currentUser = getCurrentUser();
+            const currentUsername = (currentUser.username || currentUser.tailkhoan || '').toLowerCase();
+            const users = JSON.parse(localStorage.getItem('users')) || [];
+            const duplicate = users.some(u => {
+                const uName = (u.username || '').toLowerCase();
+                if (uName && uName === currentUsername) return false;
+                return ((u.email || '').toLowerCase() === email.toLowerCase()) || ((u.phone || '').trim() === phone);
+            });
+            if (duplicate) {
+                showAlert('profile-alert', 'Email hoặc số điện thoại đã được sử dụng bởi tài khoản khác!', 'danger');
+                return;
+            }
+
             currentUser.fullname = fullname;
             currentUser.email = email;
             currentUser.phone = phone;
@@ -314,8 +344,13 @@ document.addEventListener('DOMContentLoaded', () => {
                 return;
             }
 
-            if (newPass.length < 8) {
-                showAlert('password-alert', 'Mật khẩu mới phải có ít nhất 8 ký tự.', 'danger');
+            if (newPass.length < 8 || !/[A-Za-z]/.test(newPass) || !/[0-9]/.test(newPass)) {
+                showAlert('password-alert', 'Mật khẩu mới phải có ít nhất 8 ký tự, gồm cả chữ và số.', 'danger');
+                return;
+            }
+
+            if (newPass === oldPass) {
+                showAlert('password-alert', 'Mật khẩu mới phải khác mật khẩu hiện tại.', 'danger');
                 return;
             }
 
